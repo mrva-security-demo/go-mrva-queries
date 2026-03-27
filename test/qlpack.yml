@@ -1,0 +1,5 @@
+name: ghas-projects/go-mrva-queries-tests
+dependencies:
+   ghas-projects/go-mrva-queries: "*"
+extractor: go
+warnOnImplicitThis: true

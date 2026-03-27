@@ -1,0 +1,28 @@
+edges
+| test.go:19:2:19:33 | ... := ...[1] | test.go:20:19:20:21 | err | provenance |  |
+| test.go:27:2:27:33 | ... := ...[1] | test.go:28:36:28:38 | err | provenance |  |
+| test.go:35:2:35:33 | ... := ...[1] | test.go:36:37:36:39 | err | provenance |  |
+| test.go:43:2:43:33 | ... := ...[1] | test.go:44:37:44:39 | err | provenance |  |
+| test.go:51:2:51:33 | ... := ...[1] | test.go:52:19:52:21 | err | provenance |  |
+| test.go:59:2:59:33 | ... := ...[1] | test.go:60:37:60:39 | err | provenance |  |
+nodes
+| test.go:19:2:19:33 | ... := ...[1] | semmle.label | ... := ...[1] |
+| test.go:20:19:20:21 | err | semmle.label | err |
+| test.go:27:2:27:33 | ... := ...[1] | semmle.label | ... := ...[1] |
+| test.go:28:36:28:38 | err | semmle.label | err |
+| test.go:35:2:35:33 | ... := ...[1] | semmle.label | ... := ...[1] |
+| test.go:36:37:36:39 | err | semmle.label | err |
+| test.go:43:2:43:33 | ... := ...[1] | semmle.label | ... := ...[1] |
+| test.go:44:37:44:39 | err | semmle.label | err |
+| test.go:51:2:51:33 | ... := ...[1] | semmle.label | ... := ...[1] |
+| test.go:52:19:52:21 | err | semmle.label | err |
+| test.go:59:2:59:33 | ... := ...[1] | semmle.label | ... := ...[1] |
+| test.go:60:37:60:39 | err | semmle.label | err |
+subpaths
+#select
+| test.go:20:19:20:21 | err | test.go:19:2:19:33 | ... := ...[1] | test.go:20:19:20:21 | err | Error returned by $@ is checked by $@. | test.go:19:2:19:33 | ... := ...[1] | ... := ...[1] | test.go:20:19:20:21 | err | string comparison |
+| test.go:28:36:28:38 | err | test.go:27:2:27:33 | ... := ...[1] | test.go:28:36:28:38 | err | Error returned by $@ is checked by $@. | test.go:27:2:27:33 | ... := ...[1] | ... := ...[1] | test.go:28:36:28:38 | err | string comparison |
+| test.go:36:37:36:39 | err | test.go:35:2:35:33 | ... := ...[1] | test.go:36:37:36:39 | err | Error returned by $@ is checked by $@. | test.go:35:2:35:33 | ... := ...[1] | ... := ...[1] | test.go:36:37:36:39 | err | string comparison |
+| test.go:44:37:44:39 | err | test.go:43:2:43:33 | ... := ...[1] | test.go:44:37:44:39 | err | Error returned by $@ is checked by $@. | test.go:43:2:43:33 | ... := ...[1] | ... := ...[1] | test.go:44:37:44:39 | err | string comparison |
+| test.go:52:19:52:21 | err | test.go:51:2:51:33 | ... := ...[1] | test.go:52:19:52:21 | err | Error returned by $@ is checked by $@. | test.go:51:2:51:33 | ... := ...[1] | ... := ...[1] | test.go:52:19:52:21 | err | string comparison |
+| test.go:60:37:60:39 | err | test.go:59:2:59:33 | ... := ...[1] | test.go:60:37:60:39 | err | Error returned by $@ is checked by $@. | test.go:59:2:59:33 | ... := ...[1] | ... := ...[1] | test.go:60:37:60:39 | err | string comparison |

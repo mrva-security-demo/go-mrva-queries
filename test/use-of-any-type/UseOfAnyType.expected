@@ -1,0 +1,7 @@
+| test.go:5:20:5:22 | any | Use of type $@ bypasses static type checking. | test.go:5:20:5:22 | any | any |
+| test.go:9:20:9:22 | any | Use of type $@ bypasses static type checking. | test.go:9:20:9:22 | any | any |
+| test.go:22:24:22:26 | any | Use of type $@ bypasses static type checking. | test.go:22:24:22:26 | any | any |
+| test.go:36:8:36:10 | any | Use of type $@ bypasses static type checking. | test.go:36:8:36:10 | any | any |
+| test.go:37:8:37:10 | any | Use of type $@ bypasses static type checking. | test.go:37:8:37:10 | any | any |
+| test.go:42:13:42:15 | any | Use of type $@ bypasses static type checking. | test.go:42:13:42:15 | any | any |
+| test.go:47:21:47:23 | any | Use of type $@ bypasses static type checking. | test.go:47:21:47:23 | any | any |

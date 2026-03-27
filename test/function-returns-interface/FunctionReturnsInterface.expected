@@ -1,0 +1,1 @@
+| test.go:23:39:23:44 | result variable declaration | The function returns an $@. | test.go:23:39:23:44 | result variable declaration | interface type |

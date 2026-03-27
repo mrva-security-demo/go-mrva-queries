@@ -1,0 +1,40 @@
+edges
+| test.go:9:14:9:29 | "supersecret123" | test.go:10:14:10:21 | password | provenance |  |
+| test.go:10:14:10:21 | password | test.go:10:2:10:22 | []type{args} | provenance | Sink:MaD:1852 |
+| test.go:14:12:14:28 | "my-secret-value" | test.go:15:14:15:19 | secret | provenance |  |
+| test.go:15:14:15:19 | secret | test.go:15:2:15:20 | []type{args} | provenance | Sink:MaD:296 |
+| test.go:19:15:19:26 | "tok_abc123" | test.go:20:26:20:34 | authToken | provenance |  |
+| test.go:20:26:20:34 | authToken | test.go:20:2:20:35 | []type{args} | provenance | Sink:MaD:1851 |
+| test.go:24:12:24:33 | "AKIAIOSFODNN7EXAMPLE" | test.go:25:26:25:31 | apiKey | provenance |  |
+| test.go:25:26:25:31 | apiKey | test.go:25:2:25:32 | []type{args} | provenance | Sink:MaD:295 |
+| test.go:29:16:29:31 | "admin:password" | test.go:30:14:30:23 | credential | provenance |  |
+| test.go:30:14:30:23 | credential | test.go:30:2:30:24 | []type{args} | provenance | Sink:MaD:1852 |
+| test.go:34:16:34:48 | "-----BEGIN RSA PRIVATE KEY-----" | test.go:35:14:35:23 | privateKey | provenance |  |
+| test.go:35:14:35:23 | privateKey | test.go:35:2:35:24 | []type{args} | provenance | Sink:MaD:1852 |
+nodes
+| test.go:9:14:9:29 | "supersecret123" | semmle.label | "supersecret123" |
+| test.go:10:2:10:22 | []type{args} | semmle.label | []type{args} |
+| test.go:10:14:10:21 | password | semmle.label | password |
+| test.go:14:12:14:28 | "my-secret-value" | semmle.label | "my-secret-value" |
+| test.go:15:2:15:20 | []type{args} | semmle.label | []type{args} |
+| test.go:15:14:15:19 | secret | semmle.label | secret |
+| test.go:19:15:19:26 | "tok_abc123" | semmle.label | "tok_abc123" |
+| test.go:20:2:20:35 | []type{args} | semmle.label | []type{args} |
+| test.go:20:26:20:34 | authToken | semmle.label | authToken |
+| test.go:24:12:24:33 | "AKIAIOSFODNN7EXAMPLE" | semmle.label | "AKIAIOSFODNN7EXAMPLE" |
+| test.go:25:2:25:32 | []type{args} | semmle.label | []type{args} |
+| test.go:25:26:25:31 | apiKey | semmle.label | apiKey |
+| test.go:29:16:29:31 | "admin:password" | semmle.label | "admin:password" |
+| test.go:30:2:30:24 | []type{args} | semmle.label | []type{args} |
+| test.go:30:14:30:23 | credential | semmle.label | credential |
+| test.go:34:16:34:48 | "-----BEGIN RSA PRIVATE KEY-----" | semmle.label | "-----BEGIN RSA PRIVATE KEY-----" |
+| test.go:35:2:35:24 | []type{args} | semmle.label | []type{args} |
+| test.go:35:14:35:23 | privateKey | semmle.label | privateKey |
+subpaths
+#select
+| test.go:10:2:10:22 | []type{args} | test.go:9:14:9:29 | "supersecret123" | test.go:10:2:10:22 | []type{args} | Sensitive data from $@ is written to $@. | test.go:9:14:9:29 | "supersecret123" | "supersecret123" | test.go:10:2:10:22 | []type{args} | log output |
+| test.go:15:2:15:20 | []type{args} | test.go:14:12:14:28 | "my-secret-value" | test.go:15:2:15:20 | []type{args} | Sensitive data from $@ is written to $@. | test.go:14:12:14:28 | "my-secret-value" | "my-secret-value" | test.go:15:2:15:20 | []type{args} | log output |
+| test.go:20:2:20:35 | []type{args} | test.go:19:15:19:26 | "tok_abc123" | test.go:20:2:20:35 | []type{args} | Sensitive data from $@ is written to $@. | test.go:19:15:19:26 | "tok_abc123" | "tok_abc123" | test.go:20:2:20:35 | []type{args} | log output |
+| test.go:25:2:25:32 | []type{args} | test.go:24:12:24:33 | "AKIAIOSFODNN7EXAMPLE" | test.go:25:2:25:32 | []type{args} | Sensitive data from $@ is written to $@. | test.go:24:12:24:33 | "AKIAIOSFODNN7EXAMPLE" | "AKIAIOSFODNN7EXAMPLE" | test.go:25:2:25:32 | []type{args} | log output |
+| test.go:30:2:30:24 | []type{args} | test.go:29:16:29:31 | "admin:password" | test.go:30:2:30:24 | []type{args} | Sensitive data from $@ is written to $@. | test.go:29:16:29:31 | "admin:password" | "admin:password" | test.go:30:2:30:24 | []type{args} | log output |
+| test.go:35:2:35:24 | []type{args} | test.go:34:16:34:48 | "-----BEGIN RSA PRIVATE KEY-----" | test.go:35:2:35:24 | []type{args} | Sensitive data from $@ is written to $@. | test.go:34:16:34:48 | "-----BEGIN RSA PRIVATE KEY-----" | "-----BEGIN RSA PRIVATE KEY-----" | test.go:35:2:35:24 | []type{args} | log output |

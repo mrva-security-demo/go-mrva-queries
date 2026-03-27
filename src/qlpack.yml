@@ -1,0 +1,8 @@
+---
+library: false
+warnOnImplicitThis: false
+name: ghas-projects/go-mrva-queries
+version: 1.0.0
+extractor: go
+dependencies:
+  codeql/go-all: "*"

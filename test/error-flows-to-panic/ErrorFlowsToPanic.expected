@@ -1,0 +1,23 @@
+edges
+| test.go:10:2:10:33 | ... := ...[1] | test.go:11:8:11:10 | err | provenance |  |
+| test.go:16:2:16:33 | ... := ...[1] | test.go:17:8:17:10 | err | provenance |  |
+| test.go:17:8:17:10 | err | test.go:17:8:17:18 | call to Error | provenance | Config |
+| test.go:22:2:22:33 | ... := ...[1] | test.go:23:34:23:36 | err | provenance |  |
+| test.go:23:8:23:37 | []type{args} [array] | test.go:23:8:23:37 | call to Sprintf | provenance | MaD:311 |
+| test.go:23:34:23:36 | err | test.go:23:8:23:37 | []type{args} [array] | provenance |  |
+| test.go:23:34:23:36 | err | test.go:23:8:23:37 | call to Sprintf | provenance | FunctionModel |
+nodes
+| test.go:10:2:10:33 | ... := ...[1] | semmle.label | ... := ...[1] |
+| test.go:11:8:11:10 | err | semmle.label | err |
+| test.go:16:2:16:33 | ... := ...[1] | semmle.label | ... := ...[1] |
+| test.go:17:8:17:10 | err | semmle.label | err |
+| test.go:17:8:17:18 | call to Error | semmle.label | call to Error |
+| test.go:22:2:22:33 | ... := ...[1] | semmle.label | ... := ...[1] |
+| test.go:23:8:23:37 | []type{args} [array] | semmle.label | []type{args} [array] |
+| test.go:23:8:23:37 | call to Sprintf | semmle.label | call to Sprintf |
+| test.go:23:34:23:36 | err | semmle.label | err |
+subpaths
+#select
+| test.go:11:8:11:10 | err | test.go:10:2:10:33 | ... := ...[1] | test.go:11:8:11:10 | err | Error value from $@ is passed to a $@ call. | test.go:10:2:10:33 | ... := ...[1] | ... := ...[1] | test.go:11:8:11:10 | err | `panic` |
+| test.go:17:8:17:18 | call to Error | test.go:16:2:16:33 | ... := ...[1] | test.go:17:8:17:18 | call to Error | Error value from $@ is passed to a $@ call. | test.go:16:2:16:33 | ... := ...[1] | ... := ...[1] | test.go:17:8:17:18 | call to Error | `panic` |
+| test.go:23:8:23:37 | call to Sprintf | test.go:22:2:22:33 | ... := ...[1] | test.go:23:8:23:37 | call to Sprintf | Error value from $@ is passed to a $@ call. | test.go:22:2:22:33 | ... := ...[1] | ... := ...[1] | test.go:23:8:23:37 | call to Sprintf | `panic` |

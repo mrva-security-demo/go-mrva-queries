@@ -1,0 +1,31 @@
+edges
+| test.go:13:2:13:24 | ... := ...[1] | test.go:15:10:15:12 | err | provenance |  |
+| test.go:13:2:13:24 | ... := ...[1] | test.go:15:10:15:12 | err | provenance |  |
+| test.go:15:10:15:12 | err | test.go:31:9:31:22 | call to readFile | provenance |  |
+| test.go:22:2:22:24 | ... := ...[1] | test.go:24:10:24:12 | err | provenance |  |
+| test.go:31:9:31:22 | call to readFile | test.go:33:10:33:12 | err | provenance |  |
+| test.go:40:2:40:23 | ... = ...[1] | test.go:42:14:42:16 | err | provenance |  |
+| test.go:66:2:66:24 | ... := ...[1] | test.go:71:15:71:17 | err | provenance |  |
+| test.go:77:2:77:24 | ... := ...[1] | test.go:80:10:80:16 | openErr | provenance |  |
+nodes
+| test.go:13:2:13:24 | ... := ...[1] | semmle.label | ... := ...[1] |
+| test.go:15:10:15:12 | err | semmle.label | err |
+| test.go:15:10:15:12 | err | semmle.label | err |
+| test.go:22:2:22:24 | ... := ...[1] | semmle.label | ... := ...[1] |
+| test.go:24:10:24:12 | err | semmle.label | err |
+| test.go:31:9:31:22 | call to readFile | semmle.label | call to readFile |
+| test.go:33:10:33:12 | err | semmle.label | err |
+| test.go:40:2:40:23 | ... = ...[1] | semmle.label | ... = ...[1] |
+| test.go:42:14:42:16 | err | semmle.label | err |
+| test.go:66:2:66:24 | ... := ...[1] | semmle.label | ... := ...[1] |
+| test.go:71:15:71:17 | err | semmle.label | err |
+| test.go:77:2:77:24 | ... := ...[1] | semmle.label | ... := ...[1] |
+| test.go:80:10:80:16 | openErr | semmle.label | openErr |
+subpaths
+#select
+| test.go:15:10:15:12 | err | test.go:13:2:13:24 | ... := ...[1] | test.go:15:10:15:12 | err | Error from $@ is $@ without wrapping. | test.go:13:2:13:24 | ... := ...[1] | ... := ...[1] | test.go:15:10:15:12 | err | returned |
+| test.go:24:10:24:12 | err | test.go:22:2:22:24 | ... := ...[1] | test.go:24:10:24:12 | err | Error from $@ is $@ without wrapping. | test.go:22:2:22:24 | ... := ...[1] | ... := ...[1] | test.go:24:10:24:12 | err | returned |
+| test.go:33:10:33:12 | err | test.go:31:9:31:22 | call to readFile | test.go:33:10:33:12 | err | Error from $@ is $@ without wrapping. | test.go:31:9:31:22 | call to readFile | call to readFile | test.go:33:10:33:12 | err | returned |
+| test.go:42:14:42:16 | err | test.go:40:2:40:23 | ... = ...[1] | test.go:42:14:42:16 | err | Error from $@ is $@ without wrapping. | test.go:40:2:40:23 | ... = ...[1] | ... = ...[1] | test.go:42:14:42:16 | err | returned |
+| test.go:71:15:71:17 | err | test.go:66:2:66:24 | ... := ...[1] | test.go:71:15:71:17 | err | Error from $@ is $@ without wrapping. | test.go:66:2:66:24 | ... := ...[1] | ... := ...[1] | test.go:71:15:71:17 | err | returned |
+| test.go:80:10:80:16 | openErr | test.go:77:2:77:24 | ... := ...[1] | test.go:80:10:80:16 | openErr | Error from $@ is $@ without wrapping. | test.go:77:2:77:24 | ... := ...[1] | ... := ...[1] | test.go:80:10:80:16 | openErr | returned |
